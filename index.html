@@ -5,48 +5,59 @@
   <title>For You ❤️</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-        sans-serif;
-      background: linear-gradient(135deg, #ff9a9e, #fecfef, #fbc2eb, #a6c1ee);
-      background-size: 300% 300%;
-      animation: bgMove 10s ease-in-out infinite;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fecfef);
       overflow: hidden;
     }
 
-    /* Card animation */
-    .card {
-      background: rgba(255, 255, 255, 0.92);
-      padding: 26px 22px;
+    .card-wrap {
+      padding: 3px;
       border-radius: 26px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
+      background: linear-gradient(135deg, #ff9a9e, #ffdde1, #ffe6fa);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 24px 20px;
+      border-radius: 24px;
       text-align: center;
-      max-width: 340px;
+      max-width: 320px;
       width: 90%;
-      backdrop-filter: blur(8px);
-      transform: translateY(20px) scale(0.95);
-      opacity: 0;
-      animation: cardIn 0.9s ease-out forwards;
+      animation: cardIn 0.7s ease-out;
+    }
+
+    .top-heart {
+      font-size: 24px;
+      margin-bottom: 4px;
+      animation: floatHeart 1.8s ease-in-out infinite;
     }
 
     h1 {
-      font-size: 24px;
-      margin-bottom: 8px;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .name {
+      font-size: 14px;
+      font-weight: 600;
       letter-spacing: 1px;
+      background: linear-gradient(90deg, #ff3366, #ff8a00);
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 14px;
     }
 
     .subtitle {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       font-size: 14px;
       color: #666;
     }
@@ -54,216 +65,118 @@
     button {
       border: none;
       outline: none;
-      padding: 14px 26px;
+      padding: 13px 22px;
       border-radius: 999px;
       font-size: 16px;
       font-weight: 600;
-      background: radial-gradient(circle at 20% 20%, #ffdde1, #ff758c);
+      background: #ff758c;
       color: #ffffff;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
       cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      animation: pulse 1.4s ease-in-out infinite;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
-    button::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(
-        120deg,
-        transparent,
-        rgba(255, 255, 255, 0.7),
-        transparent
-      );
-      transform: skewX(-25deg);
-    }
-
-    button:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
-    }
-
-    button:active {
-      transform: scale(0.96) translateY(1px);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    }
-
-    button.shine::after {
-      animation: shine 0.8s forwards;
-    }
+    button:hover { transform: translateY(-1px) scale(1.02); }
+    button:active { transform: translateY(1px) scale(0.97); }
 
     #message {
-      display: block;
-      margin-top: 18px;
-      font-size: 19px;
+      margin-top: 16px;
+      font-size: 18px;
       font-weight: 700;
       color: #ff3366;
-      opacity: 0;
-      transform: translateY(10px) scale(0.96);
-      letter-spacing: 0.5px;
-    }
-
-    #message.show {
-      animation: msgIn 0.8s ease-out forwards;
+      min-height: 24px; /* जागा राखून ठेवते */
     }
 
     .small-note {
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 12px;
       color: #888;
       opacity: 0;
-      animation: fadeIn 1.6s ease forwards;
-      animation-delay: 1.4s;
+      animation: fadeIn 1.2s ease forwards;
+      animation-delay: 1s;
     }
 
-    /* Floating hearts */
     .heart {
       position: fixed;
-      bottom: -40px;
-      font-size: 22px;
-      animation: flyUp linear forwards;
+      bottom: -24px;
+      font-size: 18px;
+      animation: flyUp 3.2s linear forwards;
       opacity: 0;
       pointer-events: none;
     }
 
-    /* KEYFRAMES */
-
-    @keyframes bgMove {
-      0% {
-        background-position: 0% 50%;
-      }
-      50% {
-        background-position: 100% 50%;
-      }
-      100% {
-        background-position: 0% 50%;
-      }
-    }
-
     @keyframes cardIn {
-      0% {
-        opacity: 0;
-        transform: translateY(30px) scale(0.9);
-      }
-      60% {
-        opacity: 1;
-        transform: translateY(-4px) scale(1.02);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes msgIn {
-      0% {
-        opacity: 0;
-        transform: translateY(12px) scale(0.95);
-      }
-      60% {
-        opacity: 1;
-        transform: translateY(-4px) scale(1.03);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes shine {
-      0% {
-        left: -100%;
-      }
-      100% {
-        left: 150%;
-      }
-    }
-
-    @keyframes pulse {
-      0%,
-      100% {
-        transform: translateY(0) scale(1);
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
-      }
-      50% {
-        transform: translateY(-1px) scale(1.04);
-        box-shadow: 0 14px 26px rgba(0, 0, 0, 0.28);
-      }
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes flyUp {
-      0% {
-        transform: translateY(0) scale(0.8);
-        opacity: 0;
-      }
-      20% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-120vh) scale(1.4);
-        opacity: 0;
-      }
+      0%   { transform: translateY(0);   opacity: 0; }
+      20%  { opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
     }
 
     @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22); }
+      50%      { box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28); }
+    }
+
+    @keyframes floatHeart {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Tap here 💌</h1>
-    <p class="subtitle">Ek secret magic button, फक्त तुझ्यासाठी…</p>
-    <button id="loveBtn">Click me</button>
-    <div id="message">I love you, Ashlesha ❤️</div>
-    <p class="small-note">– कुणीतरी तुला खूप miss करतंय…</p>
+  <div class="card-wrap">
+    <div class="card">
+      <div class="top-heart">💘</div>
+      <h1>Tap here 💌</h1>
+      <div class="name">ASHLESHA</div>
+      <p class="subtitle">Ek secret magic button, फक्त तुझ्यासाठी…</p>
+      <button id="loveBtn">Click me</button>
+      <div id="message"></div>
+      <p class="small-note">– कुणीतरी quietly तुझ्यावर खूप प्रेम करतंय…</p>
+    </div>
   </div>
 
   <script>
     const btn = document.getElementById("loveBtn");
     const msg = document.getElementById("message");
 
+    const fullText = "I love you, Ashlesha ❤️";
+    let index = 0;
+
+    function typeMessage() {
+      if (index < fullText.length) {
+        msg.textContent += fullText.charAt(index);
+        index++;
+        setTimeout(typeMessage, 70); // typing speed
+      }
+    }
+
     function createHeart() {
       const heart = document.createElement("div");
       heart.className = "heart";
       heart.textContent = "❤️";
       heart.style.left = Math.random() * 100 + "%";
-      heart.style.animationDuration = 3 + Math.random() * 2 + "s";
       document.body.appendChild(heart);
-
-      setTimeout(() => {
-        heart.remove();
-      }, 5000);
+      setTimeout(() => heart.remove(), 3500);
     }
 
-    btn.addEventListener("click", function () {
-      // Button small shine effect
-      btn.classList.add("shine");
+    btn.addEventListener("click", () => {
+      btn.style.display = "none";
+      typeMessage();
 
-      // Hide button after small delay
-      setTimeout(() => {
-        btn.style.display = "none";
-      }, 250);
-
-      // Show love message with animation
-      msg.classList.add("show");
-
-      // Lots of floating hearts
-      for (let i = 0; i < 18; i++) {
-        setTimeout(createHeart, i * 150);
+      for (let i = 0; i < 10; i++) {
+        setTimeout(createHeart, i * 200);
       }
     });
   </script>
 </body>
-</html>
+  </html>
